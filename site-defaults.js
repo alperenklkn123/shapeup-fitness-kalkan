@@ -295,9 +295,9 @@
       ]
     },
     contact: {
-      phoneDisplay: "+90 534 735 13 33",
-      phoneLink: "+905347351333",
-      whatsapp: "905347351333",
+      phoneDisplay: "+90 530 378 57 08",
+      phoneLink: "+905303785708",
+      whatsapp: "905303785708",
       email: "shapetrainingclub@gmail.com",
       instagramUrl: "https://www.instagram.com/shape.training.club/",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Shape+Training+Club+Kalkan",
