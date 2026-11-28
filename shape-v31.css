@@ -1,0 +1,86 @@
+/* V31 — meaningful icons, swipe sliders (photos, reviews, prices), compact mobile header */
+
+/* Emoji icons: give them room and a calm tile */
+.quick-link>span{font-size:19px;line-height:1}
+.quick-link>span.v31-emoji{background:rgba(36,137,255,.16)}
+.card .symbol{font-size:20px;line-height:1}
+.menu-icon{font-size:19px;line-height:1}
+
+/* Google rating badge in the hero */
+.v31-rating{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;padding:7px 13px 7px 9px;border:1px solid rgba(255,214,102,.34);border-radius:999px;background:rgba(5,14,24,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3f7fb;font-size:12px;font-weight:800;letter-spacing:.01em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:border-color .2s,transform .2s}
+.v31-rating:hover{border-color:rgba(255,214,102,.65);transform:translateY(-1px)}
+.v31-rating-stars{color:#ffcf4a;font-size:13px;letter-spacing:1px}
+.v31-rating-score{font-size:14px;font-weight:950}
+.v31-rating-count{color:#a9bfd3;font-weight:700}
+
+/* Shared slider */
+.v31-slider{position:relative;margin-top:34px}
+.v31-track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 6px}
+.v31-track::-webkit-scrollbar{display:none}
+.v31-track>*{scroll-snap-align:start;flex:0 0 auto}
+.v31-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.v31-dots{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.v31-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(165,204,236,.3);cursor:pointer;transition:width .3s,background .3s}
+.v31-dots button.is-active{width:24px;background:#65b4ff;box-shadow:0 0 10px rgba(36,137,255,.45)}
+.v31-arrows{display:flex;gap:8px;flex:0 0 auto}
+.v31-arrows button{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(135,190,233,.3);border-radius:13px;background:rgba(12,31,49,.75);color:#dbe9f6;font-size:17px;cursor:pointer;transition:background .2s,border-color .2s}
+.v31-arrows button:hover{background:rgba(35,89,132,.7);border-color:#65b4ff}
+.v31-arrows button:disabled{opacity:.35;cursor:default}
+
+/* Photo slider */
+.v31-photos{padding-top:72px!important;padding-bottom:36px!important}
+.v31-photo{position:relative;width:min(420px,78vw);aspect-ratio:4/5;margin:0;border-radius:20px;overflow:hidden;border:1px solid rgba(145,190,231,.18);background:#0b1826;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.v31-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.2s ease}
+.v31-photo:hover img{transform:scale(1.07)}
+.v31-photo figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:7px 12px;border-radius:999px;background:rgba(3,10,18,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:850;letter-spacing:.02em}
+.v31-more{display:inline-flex;align-items:center;gap:8px;color:#8fcaff;font-size:13px;font-weight:850;text-decoration:none}
+.v31-more:hover{color:#fff}
+
+/* Reviews slider */
+.v31-reviews .heading h2 .v31-gold{color:#ffcf4a}
+.v31-review{width:min(380px,82vw);min-height:250px;display:flex;flex-direction:column;gap:16px;margin:0;padding:24px;border:1px solid rgba(145,190,231,.2);border-radius:22px;background:linear-gradient(150deg,rgba(18,40,62,.9),rgba(7,17,28,.94));box-shadow:0 16px 38px rgba(0,0,0,.3)}
+.v31-review-stars{color:#ffcf4a;font-size:15px;letter-spacing:2px}
+.v31-review blockquote{flex:1;margin:0;color:#e7eff7;font-size:15px;line-height:1.55;font-weight:500}
+.v31-review blockquote:before{content:"“";display:block;height:22px;color:#5aaeff;font-size:44px;line-height:1;font-family:Georgia,serif}
+.v31-review figcaption{display:flex;align-items:center;gap:10px;color:#a9bfd3;font-size:12px;font-weight:700}
+.v31-review figcaption b{color:#fff;font-size:13px}
+.v31-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#1a74d7,#5ab0ff);color:#fff;font-size:14px;font-weight:900}
+.v31-review-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.v31-review-actions .btn{flex:0 1 auto}
+
+/* Swipe hint under price grids (mobile) */
+.v31-swipe{display:none}
+
+@media(max-width:680px){
+  .v31-rating{margin-bottom:14px;font-size:11px}
+  .v31-photos{padding-top:54px!important;padding-bottom:20px!important}
+  .v31-slider{margin-top:24px}
+  .v31-track{gap:11px;margin:0 -14px;padding:4px 14px 6px;scroll-padding:0 14px}
+  .v31-arrows{display:none}
+  .v31-review{padding:20px;min-height:230px}
+  .v31-review blockquote{font-size:14px}
+  .v31-review-actions .btn{flex:1 1 100%}
+
+  /* Price cards become a horizontal swipe row */
+  #membership .plans,#coaching .coach-cards{display:flex!important;grid-template-columns:none!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-left:-14px;margin-right:-14px;padding:6px 14px 8px;scroll-padding:0 14px}
+  #membership .plans::-webkit-scrollbar,#coaching .coach-cards::-webkit-scrollbar{display:none}
+  #membership .plans>.plan{flex:0 0 66%;scroll-snap-align:start;transform:none!important}
+  #coaching .coach-cards>.coach{flex:0 0 66%;scroll-snap-align:start;transform:none!important}
+  .v31-swipe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#8aa6bf;font-size:11px;font-weight:800;letter-spacing:.04em}
+  .v31-swipe .v31-dots button{width:7px;height:7px}
+  .v31-swipe .v31-dots button.is-active{width:20px}
+
+  /* Compact header: hide the Club/Kids switch while scrolling down */
+  .brand-switch{transition:max-height .3s ease,opacity .25s ease,margin .3s ease,padding .3s ease;max-height:60px;overflow:hidden}
+  body.v31-compact .brand-switch{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:-6px;border-width:0;pointer-events:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .v31-track{scroll-behavior:auto}
+  .v31-photo img,.v31-dots button,.brand-switch{transition:none}
+}
+
+/* Group class info points use emoji now */
+.group-point>b{font-size:16px;line-height:1}
+/* Secondary review button stays readable on dark */
+.v31-review-actions .btn:not(.primary){border:1px solid rgba(135,190,233,.32);background:rgba(12,31,49,.7);color:#e7eff7}
