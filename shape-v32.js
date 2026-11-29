@@ -109,7 +109,7 @@
     ensure(layers[0], function () {});
     setInterval(step, 5200);
   }
-  afterIntro(function () { loadConfig().then(function (c) { startHeroShow(heroPhotos(c)); }); }, 1800);
+  /* Hero photo slideshow turned off (V32.1): the admin-chosen hero image stays as the only background. */
 
   /* ---------- Animated stats strip ---------- */
   var STATS = [
