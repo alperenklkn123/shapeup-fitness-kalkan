@@ -4,15 +4,15 @@
 
   var T = {
     en: {
-      ratingCount: "158 Google reviews",
+      ratingCount: "{n} Google reviews",
       photosKicker: "📸 TOUR THE CLUB",
       photosTitle: "Where you'll train.",
       photosIntro: "HYROX area, free weights, cardio and more in central Kalkan.",
       photosMore: "See the full gallery",
       reviewsKicker: "💬 WHAT MEMBERS SAY",
-      reviewsTitleA: "Rated 5.0",
+      reviewsTitleA: "Rated {r}",
       reviewsTitleB: "on Google.",
-      reviewsIntro: "A few of our 158 Google reviews, in the members' own words.",
+      reviewsIntro: "A few of our {n} Google reviews, in the members' own words.",
       reviewsAll: "Read all reviews",
       reviewsWrite: "Write a review",
       swipe: "Swipe to see more →",
@@ -21,15 +21,15 @@
       slide: "Slide"
     },
     tr: {
-      ratingCount: "158 Google yorumu",
+      ratingCount: "{n} Google yorumu",
       photosKicker: "📸 SALONU GEZ",
       photosTitle: "Antrenman yapacağın yer.",
       photosIntro: "Kalkan merkezde HYROX alanı, serbest ağırlıklar, kardiyo ve daha fazlası.",
       photosMore: "Tüm galeriyi gör",
       reviewsKicker: "💬 ÜYELERİMİZ NE DİYOR",
       reviewsTitleA: "Google'da",
-      reviewsTitleB: "5,0 puan.",
-      reviewsIntro: "158 Google yorumumuzdan birkaçı, üyelerimizin kendi sözleriyle.",
+      reviewsTitleB: "{r} puan.",
+      reviewsIntro: "{n} Google yorumumuzdan birkaçı, üyelerimizin kendi sözleriyle.",
       reviewsAll: "Tüm yorumları oku",
       reviewsWrite: "Yorum yaz",
       swipe: "Diğerleri için kaydır →",
@@ -38,15 +38,15 @@
       slide: "Slayt"
     },
     de: {
-      ratingCount: "158 Google-Bewertungen",
+      ratingCount: "{n} Google-Bewertungen",
       photosKicker: "📸 CLUB-RUNDGANG",
       photosTitle: "Hier trainierst du.",
       photosIntro: "HYROX-Bereich, freie Gewichte, Cardio und mehr im Zentrum von Kalkan.",
       photosMore: "Ganze Galerie ansehen",
       reviewsKicker: "💬 DAS SAGEN MITGLIEDER",
-      reviewsTitleA: "5,0 Sterne",
+      reviewsTitleA: "{r} Sterne",
       reviewsTitleB: "bei Google.",
-      reviewsIntro: "Einige unserer 158 Google-Bewertungen, in den Worten unserer Mitglieder.",
+      reviewsIntro: "Einige unserer {n} Google-Bewertungen, in den Worten unserer Mitglieder.",
       reviewsAll: "Alle Bewertungen lesen",
       reviewsWrite: "Bewertung schreiben",
       swipe: "Wischen für mehr →",
@@ -55,15 +55,15 @@
       slide: "Folie"
     },
     ru: {
-      ratingCount: "158 отзывов в Google",
+      ratingCount: "{n} отзывов в Google",
       photosKicker: "📸 ЗАГЛЯНИТЕ В КЛУБ",
       photosTitle: "Здесь вы тренируетесь.",
       photosIntro: "Зона HYROX, свободные веса, кардио и многое другое в центре Калкана.",
       photosMore: "Смотреть всю галерею",
       reviewsKicker: "💬 ОТЗЫВЫ УЧАСТНИКОВ",
-      reviewsTitleA: "Оценка 5,0",
+      reviewsTitleA: "Оценка {r}",
       reviewsTitleB: "в Google.",
-      reviewsIntro: "Несколько из 158 отзывов в Google — словами наших гостей.",
+      reviewsIntro: "Несколько из {n} отзывов в Google — словами наших гостей.",
       reviewsAll: "Читать все отзывы",
       reviewsWrite: "Оставить отзыв",
       swipe: "Листайте дальше →",
@@ -106,9 +106,16 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  /* Live Google numbers (defaults until the Google data arrives) */
+  var GOOGLE = window.SHAPE_GOOGLE = window.SHAPE_GOOGLE || { rating: 5.0, count: 158, live: false };
+  function fill(text) {
+    var r = Number(GOOGLE.rating || 5).toFixed(1);
+    if (lang() !== "en") r = r.replace(".", ",");
+    return String(text).replace("{n}", String(GOOGLE.count)).replace("{r}", r);
+  }
   function translateStatic(root) {
     (root || document).querySelectorAll("[data-v31]").forEach(function (node) {
-      node.textContent = t(node.getAttribute("data-v31"));
+      node.textContent = fill(t(node.getAttribute("data-v31")));
     });
     (root || document).querySelectorAll("[data-v31-label]").forEach(function (node) {
       node.setAttribute("aria-label", t(node.getAttribute("data-v31-label")));
@@ -291,6 +298,52 @@
   }
 
   /* ---------- Reviews slider ---------- */
+  var reviewsSlider = null;
+  function reviewCard(r) {
+    var stars = Math.max(1, Math.min(5, Math.round(r.rating || 5)));
+    var name = r.authorUri
+      ? '<a href="' + esc(r.authorUri) + '" target="_blank" rel="noopener nofollow" style="color:inherit;text-decoration:none"><b>' + esc(r.name) + '</b></a>'
+      : '<b>' + esc(r.name) + '</b>';
+    var meta = r.relative ? esc(r.relative) + ' · Google' : 'Google';
+    return '<figure class="v31-review"><div class="v31-review-stars" aria-label="' + stars + '/5">' + "★★★★★".slice(0, stars) + '</div>' +
+      '<blockquote' + (r.lang ? ' lang="' + esc(r.lang) + '"' : '') + '>' + esc(r.text) + '</blockquote>' +
+      '<figcaption><span class="v31-avatar" aria-hidden="true">' + esc(r.name.charAt(0)) + '</span><span>' + name + '<br>' + meta + '</span></figcaption></figure>';
+  }
+
+  /* ---------- Live Google reviews via the site's Supabase function ---------- */
+  var LIVE_KEY = "shape-google-reviews-v1";
+  function loadGoogle() {
+    try {
+      var cached = JSON.parse(localStorage.getItem(LIVE_KEY) || "null");
+      if (cached && cached.savedAt && Date.now() - cached.savedAt < 6 * 3600 * 1000) return Promise.resolve(cached.data);
+    } catch (e) {}
+    var cfg = window.SHAPE_SUPABASE;
+    if (!cfg || !cfg.url || !window.fetch) return Promise.resolve(null);
+    return fetch(String(cfg.url).replace(/\/$/, "") + "/functions/v1/google-reviews", { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.ok) { try { localStorage.setItem(LIVE_KEY, JSON.stringify({ savedAt: Date.now(), data: data })); } catch (e) {} }
+        return data;
+      })
+      .catch(function () { return null; });
+  }
+  function applyGoogle(data) {
+    if (!data || !data.ok) return;
+    if (typeof data.rating === "number") GOOGLE.rating = data.rating;
+    if (typeof data.count === "number" && data.count > 0) GOOGLE.count = data.count;
+    GOOGLE.live = true;
+    var live = (data.reviews || []).filter(function (r) { return r && r.text && r.rating >= 4; }).map(function (r) {
+      return { name: r.author, authorUri: r.authorUri, rating: r.rating, relative: r.relative, text: r.text.length > 320 ? r.text.slice(0, 317).replace(/\s+\S*$/, "") + "…" : r.text, lang: r.lang };
+    });
+    var track = document.querySelector("#reviews .v31-track");
+    if (track && live.length >= 3) {
+      track.innerHTML = live.map(reviewCard).join("");
+      if (reviewsSlider) reviewsSlider.rebuild();
+    }
+    translateStatic(document);
+    try { document.dispatchEvent(new CustomEvent("shape:google", { detail: { rating: GOOGLE.rating, count: GOOGLE.count } })); } catch (e) {}
+  }
+
   function buildReviews() {
     var contact = document.getElementById("contact");
     if (!contact || document.getElementById("reviews")) return;
@@ -303,9 +356,7 @@
         '<div class="v31-slider">' +
           '<div class="v31-track" tabindex="0" data-v31-label="reviewsKicker">' +
             REVIEWS.map(function (r) {
-              return '<figure class="v31-review"><div class="v31-review-stars" aria-label="5/5">★★★★★</div>' +
-                '<blockquote lang="en">' + esc(r.text) + '</blockquote>' +
-                '<figcaption><span class="v31-avatar" aria-hidden="true">' + esc(r.name.charAt(0)) + '</span><span><b>' + esc(r.name) + '</b><br>Google</span></figcaption></figure>';
+              return reviewCard(r);
             }).join("") +
           '</div>' +
           '<div class="v31-controls"><div class="v31-dots"></div>' +
@@ -318,7 +369,7 @@
       '</div>';
     contact.parentNode.insertBefore(section, contact);
     translateStatic(section);
-    makeSlider(section.querySelector(".v31-track"), {
+    reviewsSlider = makeSlider(section.querySelector(".v31-track"), {
       auto: 5500,
       dots: section.querySelector(".v31-dots"),
       prev: section.querySelector(".v31-prev"),
@@ -358,6 +409,7 @@
     var menus = document.getElementById("menus");
     if (menus) new MutationObserver(fixMenuIcons).observe(menus, { childList: true });
     buildReviews();
+    loadGoogle().then(applyGoogle);
     addSwipeHint(document.getElementById("plans"));
     addSwipeHint(document.getElementById("coachCards"));
     compactHeader();

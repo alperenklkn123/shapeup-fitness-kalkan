@@ -133,12 +133,28 @@
     box.target = "_blank";
     box.rel = "noopener";
     box.innerHTML = STATS.map(function (s) {
-      return '<div class="v32-stat" data-key="' + s.key + '"><b>' + (s.text ? t(s.text) : '<em data-num>' + fmt(0, s.decimals) + "</em>" + s.suffix) + "</b><span>" + t(s.key) + "</span></div>";
+      return '<div class="v32-stat" data-key="' + s.key + '"><b>' + (s.text ? t(s.text) : '<em data-num>' + fmt(s.value, s.decimals) + "</em>" + s.suffix) + "</b><span>" + t(s.key) + "</span></div>";
     }).join("");
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
     var done = false;
+    function syncGoogle() {
+      var g = window.SHAPE_GOOGLE;
+      if (!g) return;
+      STATS[0].value = Number(g.rating) || STATS[0].value;
+      STATS[1].value = Number(g.count) || STATS[1].value;
+    }
+    document.addEventListener("shape:google", function () {
+      syncGoogle();
+      if (!done) return;
+      box.querySelectorAll(".v32-stat").forEach(function (node) {
+        var s = STATS.filter(function (x) { return x.key === node.getAttribute("data-key"); })[0];
+        var em = node.querySelector("[data-num]");
+        if (s && em && !s.text) em.textContent = fmt(s.value, s.decimals);
+      });
+    });
     function count() {
+      syncGoogle();
       if (done) return;
       done = true;
       box.querySelectorAll(".v32-stat").forEach(function (node) {
