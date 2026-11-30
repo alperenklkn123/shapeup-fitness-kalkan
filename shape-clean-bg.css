@@ -1,0 +1,29 @@
+/* V36 — Sade bölüm arka planları
+   Bölümlerin arkasındaki fotoğraflar kaldırıldı; yerine koyu lacivert tonlar ve çok hafif ışık parlamaları.
+   Kapak (hero) fotoğrafı değişmedi. Eski görünüme dönmek için bu dosyanın <link> satırını index.html'den silmek yeterli. */
+:root{
+  --clean-a:#060c14;
+  --clean-b:#08121e;
+  --clean-c:#0a1726;
+  --glow-blue:rgba(36,137,255,.13);
+  --glow-cyan:rgba(101,194,255,.08);
+  --glow-gold:rgba(255,201,60,.07);
+}
+main>section.content#membership,
+main>section.content#coaching,
+main>section.content#online-coaching,
+main>section.content#group-classes,
+main>section.content#menu,
+main>section.content#contact{
+  --mobile-section-photo:none!important;
+  background-color:var(--clean-a)!important;
+  background-size:auto!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+}
+main>section.content#membership{background-image:radial-gradient(900px 520px at 88% 0%,var(--glow-blue),transparent 70%),linear-gradient(180deg,var(--clean-a),var(--clean-b))!important}
+main>section.content#coaching{background-image:radial-gradient(820px 520px at 6% 30%,var(--glow-cyan),transparent 70%),linear-gradient(180deg,var(--clean-b),var(--clean-c))!important}
+main>section.content#online-coaching{background-image:radial-gradient(760px 480px at 82% 35%,var(--glow-blue),transparent 70%),linear-gradient(180deg,var(--clean-c),var(--clean-b))!important}
+main>section.content#group-classes{background-image:radial-gradient(800px 520px at 10% 80%,var(--glow-gold),transparent 70%),linear-gradient(180deg,var(--clean-b),var(--clean-a))!important}
+main>section.content#menu{background-image:radial-gradient(820px 520px at 90% 20%,var(--glow-cyan),transparent 70%),linear-gradient(180deg,var(--clean-a),var(--clean-b))!important}
+main>section.content#contact{background-image:radial-gradient(900px 560px at 50% 100%,var(--glow-blue),transparent 70%),linear-gradient(180deg,var(--clean-b),var(--clean-a))!important}
