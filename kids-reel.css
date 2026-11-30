@@ -25,3 +25,4 @@
 .kids-reel-wrap .reel-phone{background:linear-gradient(160deg,#ffffff,#e3f6ff);box-shadow:0 0 0 3px #e1f7ff,0 34px 80px rgba(0,0,0,.28),0 0 0 14px rgba(115,191,235,.08)}
 .kids-reel-wrap .reel-phone:before{background:#202d53}
 @media(max-width:1000px){.kids-reel-wrap .reel-phone{width:min(320px,74vw)}}
+.kids-promo-chips li.kp-price{flex-basis:100%;max-width:max-content;padding:13px 20px;border-color:#ffd25e;background:linear-gradient(135deg,rgba(255,210,94,.28),rgba(255,210,94,.1));color:#fff;font-size:15px;font-weight:900;letter-spacing:.01em}

@@ -2,19 +2,19 @@
 (function () {
   "use strict";
   var COPY = {
-    en: { pause: "Pause video", play: "Play video", badge: "WATCH",
+    en: { price: "Monthly ₺3.000 · 1 day a week", pause: "Pause video", play: "Play video", badge: "WATCH",
       k: "SHAPE KIDS · AGES 6–13", h: "Screens down, let's play!", p: "Every Saturday and Sunday, children jump, balance and take on obstacle courses with their coach in small, age-based groups.",
       c1: "Small groups", c2: "Age-based groups", c3: "Coach-led", c4: "Private 1-to-1 too",
       cta1: "Explore SHAPE KIDS →", cta2: "Ask on WhatsApp", wa: "Hello, I would like information about SHAPE KIDS." },
-    tr: { pause: "Videoyu duraklat", play: "Videoyu oynat", badge: "İZLE",
+    tr: { price: "Aylık ₺3.000 · haftada 1 gün", pause: "Videoyu duraklat", play: "Videoyu oynat", badge: "İZLE",
       k: "SHAPE KIDS · 6–13 YAŞ", h: "Ekranı bırak, hadi oyna!", p: "Her cumartesi ve pazar çocuklar küçük, yaşa göre gruplarda antrenörleriyle zıplıyor, dengede kalıyor ve parkurlarda eğleniyor.",
       c1: "Küçük gruplar", c2: "Yaş gruplarına göre", c3: "Antrenör eşliğinde", c4: "Birebir özel ders de var",
       cta1: "SHAPE KIDS'i keşfet →", cta2: "WhatsApp'tan sor", wa: "Merhaba, SHAPE KIDS hakkında bilgi almak istiyorum." },
-    de: { pause: "Video pausieren", play: "Video abspielen", badge: "ANSEHEN",
+    de: { price: "Monatlich ₺3.000 · 1 Tag pro Woche", pause: "Video pausieren", play: "Video abspielen", badge: "ANSEHEN",
       k: "SHAPE KIDS · 6–13 JAHRE", h: "Bildschirm aus, Spielzeit!", p: "Jeden Samstag und Sonntag springen, balancieren und meistern Kinder Parcours mit ihrem Coach – in kleinen, altersgerechten Gruppen.",
       c1: "Kleine Gruppen", c2: "Altersgerechte Gruppen", c3: "Mit Coach", c4: "Auch 1:1-Training",
       cta1: "SHAPE KIDS entdecken →", cta2: "Per WhatsApp fragen", wa: "Hallo, ich hätte gern Informationen zu SHAPE KIDS." },
-    ru: { pause: "Пауза", play: "Воспроизвести", badge: "СМОТРИ",
+    ru: { price: "₺3.000 в месяц · 1 день в неделю", pause: "Пауза", play: "Воспроизвести", badge: "СМОТРИ",
       k: "SHAPE KIDS · 6–13 ЛЕТ", h: "Отложи экран — давай играть!", p: "Каждую субботу и воскресенье дети прыгают, тренируют баланс и проходят полосы препятствий с тренером в небольших группах по возрасту.",
       c1: "Небольшие группы", c2: "Группы по возрасту", c3: "С тренером", c4: "Есть индивидуальные занятия",
       cta1: "Узнать о SHAPE KIDS →", cta2: "Спросить в WhatsApp", wa: "Здравствуйте, хочу узнать о SHAPE KIDS." }
