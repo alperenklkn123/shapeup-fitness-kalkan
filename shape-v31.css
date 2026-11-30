@@ -84,3 +84,9 @@
 .group-point>b{font-size:16px;line-height:1}
 /* Secondary review button stays readable on dark */
 .v31-review-actions .btn:not(.primary){border:1px solid rgba(135,190,233,.32);background:rgba(12,31,49,.7);color:#e7eff7}
+
+/* V35: larger touch area for slider dots (visual size unchanged) */
+.v31-dots button{position:relative}
+.v31-dots button:after{content:"";position:absolute;left:-3px;right:-3px;top:-14px;bottom:-14px}
+.hero-slide-pause{position:relative}
+.hero-slide-pause:after{content:"";position:absolute;inset:-9px}

@@ -26,7 +26,7 @@
 @keyframes v32Burns{from{transform:scale(1.04)}to{transform:scale(1.14) translate3d(-1.2%,-1%,0)}}
 
 /* Film grain + soft vignette for depth */
-.v32-grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:v32Grain 1.2s steps(6) infinite}
+.v32-grain{position:absolute;top:-120px;left:-120px;right:-120px;height:2600px;z-index:-1;pointer-events:none;will-change:transform;contain:strict;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:v32Grain 1.2s steps(6) infinite}
 @keyframes v32Grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .hero .shell{position:relative}
 
@@ -39,8 +39,8 @@
 /* ---------- Stats strip ---------- */
 .v31-rating{display:none!important}
 .v32-stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:780px;margin:22px 0 0;border:1px solid rgba(135,190,233,.22);border-radius:18px;background:linear-gradient(145deg,rgba(10,26,42,.72),rgba(4,12,21,.62));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.06);overflow:hidden;text-decoration:none}
-.v32-stats:before{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:skewX(-20deg);animation:v32Glint 6s ease-in-out 3s infinite}
-@keyframes v32Glint{0%{left:-40%}22%{left:120%}100%{left:120%}}
+.v32-stats:before{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%) skewX(-20deg);will-change:transform;animation:v32Glint 6s ease-in-out 3s infinite}
+@keyframes v32Glint{0%{transform:translateX(-100%) skewX(-20deg)}22%{transform:translateX(300%) skewX(-20deg)}100%{transform:translateX(300%) skewX(-20deg)}}
 .v32-stat{display:grid;gap:4px;padding:15px 12px;text-align:center;border-left:1px solid rgba(135,190,233,.14)}
 .v32-stat:first-child{border-left:0}
 .v32-stat b{color:#fff;font-size:24px;font-weight:950;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}

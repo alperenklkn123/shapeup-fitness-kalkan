@@ -46,8 +46,8 @@
     if (finePointer) {
       hero.addEventListener("pointermove", function (e) {
         var r = hero.getBoundingClientRect();
-        hero.style.setProperty("--hx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-        hero.style.setProperty("--hy", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+        hero.style.setProperty("--hx", Math.round(e.clientX - r.left) + "px");
+        hero.style.setProperty("--hy", Math.round(e.clientY - r.top) + "px");
       }, { passive: true });
     }
   }

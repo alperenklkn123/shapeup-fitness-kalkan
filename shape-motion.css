@@ -16,11 +16,11 @@
 .fx .hero:before{animation:fxKen 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes fxKen{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.11) translate3d(-1.6%,-1.2%,0)}}
 
-.fx-aurora{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.fx-aurora{position:absolute;top:0;left:0;right:0;height:1400px;z-index:-1;contain:strict;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
 .fx-aurora i{position:absolute;display:block;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
-.fx-aurora i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:8%;background:radial-gradient(circle,rgba(36,137,255,.42),transparent 62%);animation:fxDriftA 18s ease-in-out infinite alternate}
-.fx-aurora i:nth-child(2){width:34vmax;height:34vmax;right:-8vmax;bottom:-10vmax;background:radial-gradient(circle,rgba(101,194,255,.3),transparent 62%);animation:fxDriftB 22s ease-in-out infinite alternate}
-.fx-aurora i:nth-child(3){width:30vmax;height:30vmax;left:var(--hx,60%);top:var(--hy,40%);margin:-15vmax 0 0 -15vmax;background:radial-gradient(circle,rgba(242,198,109,.12),transparent 60%);transition:left .9s cubic-bezier(.2,.7,.2,1),top .9s cubic-bezier(.2,.7,.2,1);animation:none}
+.fx-aurora i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:60px;background:radial-gradient(circle,rgba(36,137,255,.42),transparent 62%);animation:fxDriftA 18s ease-in-out infinite alternate}
+.fx-aurora i:nth-child(2){width:34vmax;height:34vmax;right:-8vmax;top:520px;background:radial-gradient(circle,rgba(101,194,255,.3),transparent 62%);animation:fxDriftB 22s ease-in-out infinite alternate}
+.fx-aurora i:nth-child(3){width:30vmax;height:30vmax;left:0;top:0;margin:-15vmax 0 0 -15vmax;background:radial-gradient(circle,rgba(242,198,109,.12),transparent 60%);transform:translate3d(var(--hx,60vw),var(--hy,320px),0);transition:transform .9s cubic-bezier(.2,.7,.2,1);animation:none}
 @keyframes fxDriftA{to{transform:translate3d(10vmax,6vmax,0) scale(1.15)}}
 @keyframes fxDriftB{to{transform:translate3d(-8vmax,-7vmax,0) scale(.9)}}
 
