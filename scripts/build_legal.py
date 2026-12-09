@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "yasal"
 
 SELLER = {
-    "name": "",            # Satıcının adı soyadı (şahıs şirketi sahibi)
+    "name": "Burkan Çilingir",  # Satıcının adı soyadı (şahıs şirketi sahibi)
     "trade": "Shape Training Club",
-    "tax_office": "",      # Vergi dairesi
-    "tax_no": "",          # Vergi kimlik no / TCKN
+    "tax_office": "Kaş Vergi Dairesi",
+    "tax_no": "",          # Bilerek boş: TCKN olduğu için sitede gösterilmez (yasal zorunluluk değil)
     "address": "Yasemen Sokak No:17, Kalkan, 07960 Kaş/Antalya, Türkiye",
     "phone": "+90 530 378 57 08",
     "kids_phone": "+90 534 735 13 33",
@@ -37,14 +37,14 @@ def seller_block(lang):
         return f"""<dl class="seller">
 <dt>Satıcı (Hizmet Sağlayıcı)</dt><dd>{f('name')} – {f('trade')} (şahıs işletmesi)</dd>
 <dt>Adres</dt><dd>{f('address')}</dd>
-<dt>Vergi dairesi / No</dt><dd>{f('tax_office')} / {f('tax_no')}</dd>
+<dt>Vergi dairesi</dt><dd>{f('tax_office')} <small>(vergi kimlik numarası ödeme onayında ve faturada yer alır)</small></dd>
 <dt>Telefon</dt><dd>{f('phone')} (SHAPE KIDS: {f('kids_phone')})</dd>
 <dt>E-posta</dt><dd>{f('email')}</dd>
 <dt>Web sitesi</dt><dd>{f('web')}</dd></dl>"""
     return f"""<dl class="seller">
 <dt>Seller (Service Provider)</dt><dd>{f('name')} – {f('trade')} (sole proprietorship)</dd>
 <dt>Address</dt><dd>{f('address')}</dd>
-<dt>Tax office / No</dt><dd>{f('tax_office')} / {f('tax_no')}</dd>
+<dt>Tax office</dt><dd>{f('tax_office')} <small>(tax ID number is shown on the payment confirmation and invoice)</small></dd>
 <dt>Phone</dt><dd>{f('phone')} (SHAPE KIDS: {f('kids_phone')})</dd>
 <dt>Email</dt><dd>{f('email')}</dd>
 <dt>Website</dt><dd>{f('web')}</dd></dl>"""
@@ -281,7 +281,7 @@ def main():
         page = PAGE.format(slug=slug, title_tr=d["title_tr"], title_en=d["title_en"], body_tr=d["tr"](), body_en=d["en"](),
                            updated=SELLER["updated"], updated_en=SELLER["updated_en"], links=links)
         (OUT / f"{slug}.html").write_text(page)
-    missing = [k for k in ("name", "tax_office", "tax_no") if not SELLER[k]]
+    missing = [k for k in ("name", "tax_office") if not SELLER[k]]
     print("ok:", ", ".join(DOCS), "| eksik:", missing or "yok")
 
 

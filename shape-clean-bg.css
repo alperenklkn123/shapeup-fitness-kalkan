@@ -27,3 +27,8 @@ main>section.content#online-coaching{background-image:radial-gradient(760px 480p
 main>section.content#group-classes{background-image:radial-gradient(800px 520px at 10% 80%,var(--glow-gold),transparent 70%),linear-gradient(180deg,var(--clean-b),var(--clean-a))!important}
 main>section.content#menu{background-image:radial-gradient(820px 520px at 90% 20%,var(--glow-cyan),transparent 70%),linear-gradient(180deg,var(--clean-a),var(--clean-b))!important}
 main>section.content#contact{background-image:radial-gradient(900px 560px at 50% 100%,var(--glow-blue),transparent 70%),linear-gradient(180deg,var(--clean-b),var(--clean-a))!important}
+
+/* V38: yasal sayfa linkleri (footer) */
+footer .legal-links{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+footer .legal-links a{color:#93a8bd;font-size:11px;font-weight:700;text-decoration:none}
+footer .legal-links a:hover{color:#65b4ff}
